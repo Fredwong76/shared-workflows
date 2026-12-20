@@ -58,6 +58,7 @@ Validates AWS CDK templates by running `cdk synth --no-bundling`.
 | `node-version` | string | `24` | Node.js version for the CDK CLI |
 | `cdk-version` | string | pinned (see workflow) | `aws-cdk` CLI version; bumped by releases |
 | `cdk-directory` | string | `cdk` | Directory containing the CDK app |
+| `stacks` | string | empty (all stacks) | Stack names and `cdk synth` flags, e.g. `AgentPlatformStorage --exclusively`. Set it when the app holds stacks this caller does not deploy |
 | `install-command` | string | `pip install -r requirements.txt` | CDK dependency install command |
 | `run-tests` | boolean | `false` | Run CDK stack tests (pytest) after synth |
 | `test-install-command` | string | `pip install -r requirements.txt -r requirements-dev.txt` | Test dependency install command |
