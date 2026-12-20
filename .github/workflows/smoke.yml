@@ -20,3 +20,8 @@ jobs:
     uses: ./.github/workflows/validate-cdk.yml
     with:
       cdk-directory: fixtures/cdk-app
+  validate-cdk-stacks:
+    uses: ./.github/workflows/validate-cdk.yml
+    with:
+      cdk-directory: fixtures/cdk-app
+      stacks: "SmokeStack --exclusively"
