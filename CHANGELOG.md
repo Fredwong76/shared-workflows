@@ -3,6 +3,9 @@
 Releases are tagged `v1.N.N`; `v1` floats to the latest tested release.
 
 ## Unreleased
+
+## v1.2.0 - 2026-12-20
+### Added
 - `validate-cdk`: optional `stacks` input (default empty = all stacks, unchanged). Mirrors
   `deploy-cdk`'s `stacks`, so a multi-stack caller can validate only the stacks it deploys.
   Backward compatible. (ecupse-comms #119)
