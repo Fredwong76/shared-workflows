@@ -19,6 +19,15 @@ on:
         description: "Directory containing the CDK app"
         type: string
         default: "cdk"
+      stacks:
+        description: >-
+          Stack selection passed to `cdk synth`. Empty (default) synthesizes every
+          stack in the app (unchanged behaviour). Set it when the CDK app holds stacks
+          this caller does not deploy, e.g. "AgentPlatformStorage --exclusively".
+          Space-separated stack names and cdk synth flags; passed through an env var,
+          not inlined.
+        type: string
+        default: ""
       install-command:
         description: "Command to install CDK dependencies"
         type: string
@@ -67,7 +76,12 @@ jobs:
 
       - name: CDK Synth (validate templates)
         working-directory: ${{ inputs.cdk-directory }}
-        run: cdk synth --no-bundling --quiet
+        env:
+          CDK_STACKS: ${{ inputs.stacks }}
+        # $CDK_STACKS is deliberately unquoted: it holds stack names plus flags, and an
+        # empty value expands to nothing, which is the previous behaviour.
+        # shellcheck disable=SC2086
+        run: cdk synth $CDK_STACKS --no-bundling --quiet
 
       - name: Install test dependencies
         if: ${{ inputs.run-tests }}
