@@ -78,10 +78,9 @@ jobs:
         working-directory: ${{ inputs.cdk-directory }}
         env:
           CDK_STACKS: ${{ inputs.stacks }}
-        # $CDK_STACKS is deliberately unquoted: it holds stack names plus flags, and an
-        # empty value expands to nothing, which is the previous behaviour.
-        # shellcheck disable=SC2086
-        run: cdk synth $CDK_STACKS --no-bundling --quiet
+        run: |
+          # shellcheck disable=SC2086  # stacks holds several space-separated names and flags; empty expands to nothing (previous behaviour)
+          cdk synth $CDK_STACKS --no-bundling --quiet
 
       - name: Install test dependencies
         if: ${{ inputs.run-tests }}
